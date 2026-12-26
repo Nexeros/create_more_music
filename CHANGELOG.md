@@ -16,6 +16,7 @@ All notable changes to **Create: More Music** are documented in this file.
   - Thin 1 px brass-framed front panels with shaded **Blue (upper)** and **Red (lower)** inner backgrounds shared across both `linked_speaker` and `linked_jukebox`.
   - Subtle 3D recessed cavities (`0.75` px linking sockets on both blocks; `1.0` px top disc slot on `linked_jukebox`) with `cullface` disabled on interior faces and `minecraft:block/block` parent for crisp 3D inventory icons.
   - Custom `AudioLinkBlockEntityRenderer` sampling exterior front-face light so inserted link-slot items are never darkened by interior AO.
+  - Authentic Create-style hover tooltips via `TooltipModifier` (`ItemDescription.Modifier` + short hover line expanding into `_highlighted_` summary and numbered `Condition`/`Behaviour` usage guides on **Shift**).
   - Full English (`en_us`) and Polish (`pl_pl`) localizations.
 - **Audio Pipeline & Contraption / Aeronautics Support:**
   - Client-side native OS file picker (`TinyFileDialogs`) + async `ffmpeg` conversion to mono 44.1 kHz Ogg Vorbis (`.mp3`, `.wav`, `.flac`) + 32 KB chunked upload/download + local client cache.

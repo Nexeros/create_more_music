@@ -3,8 +3,10 @@ package com.createmoremusic.client;
 import com.createmoremusic.CreateMoreMusic;
 import com.createmoremusic.network.ModNetworking;
 import com.createmoremusic.registry.ModBlockEntities;
+import com.createmoremusic.registry.ModItems;
 import com.createmoremusic.registry.ModMenus;
-import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
+import com.simibubi.create.foundation.item.TooltipModifier;
+import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -25,7 +27,17 @@ public final class ClientSetup {
             ModNetworking.clientDownloadChunkHandler = ClientTrackCache::receiveChunk;
             ModNetworking.clientPlaybackStateHandler = ClientAudioEngine::onPlaybackState;
             ModNetworking.clientStopPlaybackHandler = ClientAudioEngine::onStopPlayback;
+
+            registerTooltip(ModItems.LINKED_JUKEBOX.get());
+            registerTooltip(ModItems.LINKED_SPEAKER.get());
+            registerTooltip(ModItems.EMPTY_DISK.get());
+            registerTooltip(ModItems.UNPRESSED_DISK.get());
+            registerTooltip(ModItems.PRESSED_DISK.get());
         });
+    }
+
+    private static void registerTooltip(Item item) {
+        TooltipModifier.REGISTRY.register(item, new CreateStyleTooltipModifier(item));
     }
 
     @SubscribeEvent
