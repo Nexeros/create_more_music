@@ -30,6 +30,9 @@ jobs:
         # Jeśli projekt jest w podfolderze, odkomentuj poniższą linię i dodaj też w kroku build:
         # working-directory: create_more_music
 
+      - name: Install FFmpeg for audio tests
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Build with Gradle
         run: ./gradlew build
         # working-directory: create_more_music
