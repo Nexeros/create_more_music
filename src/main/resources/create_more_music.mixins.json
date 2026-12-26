@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.createmoremusic.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RecipeApplierMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

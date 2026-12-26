@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,playing=false": {
+      "model": "create_more_music:block/linked_jukebox"
+    },
+    "facing=north,playing=true": {
+      "model": "create_more_music:block/linked_jukebox"
+    },
+    "facing=east,playing=false": {
+      "model": "create_more_music:block/linked_jukebox",
+      "y": 90
+    },
+    "facing=east,playing=true": {
+      "model": "create_more_music:block/linked_jukebox",
+      "y": 90
+    },
+    "facing=south,playing=false": {
+      "model": "create_more_music:block/linked_jukebox",
+      "y": 180
+    },
+    "facing=south,playing=true": {
+      "model": "create_more_music:block/linked_jukebox",
+      "y": 180
+    },
+    "facing=west,playing=false": {
+      "model": "create_more_music:block/linked_jukebox",
+      "y": 270
+    },
+    "facing=west,playing=true": {
+      "model": "create_more_music:block/linked_jukebox",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "create_more_music:unpressed_disk"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_more_music:pressed_disk"
+    }
+  ]
+}

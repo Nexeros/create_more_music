@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=north,active=false": {
+      "model": "create_more_music:block/linked_speaker"
+    },
+    "facing=north,active=true": {
+      "model": "create_more_music:block/linked_speaker_active"
+    },
+    "facing=south,active=false": {
+      "model": "create_more_music:block/linked_speaker",
+      "y": 180
+    },
+    "facing=south,active=true": {
+      "model": "create_more_music:block/linked_speaker_active",
+      "y": 180
+    },
+    "facing=west,active=false": {
+      "model": "create_more_music:block/linked_speaker",
+      "y": 270
+    },
+    "facing=west,active=true": {
+      "model": "create_more_music:block/linked_speaker_active",
+      "y": 270
+    },
+    "facing=east,active=false": {
+      "model": "create_more_music:block/linked_speaker",
+      "y": 90
+    },
+    "facing=east,active=true": {
+      "model": "create_more_music:block/linked_speaker_active",
+      "y": 90
+    },
+    "facing=up,active=false": {
+      "model": "create_more_music:block/linked_speaker",
+      "x": -90
+    },
+    "facing=up,active=true": {
+      "model": "create_more_music:block/linked_speaker_active",
+      "x": -90
+    },
+    "facing=down,active=false": {
+      "model": "create_more_music:block/linked_speaker",
+      "x": 90
+    },
+    "facing=down,active=true": {
+      "model": "create_more_music:block/linked_speaker_active",
+      "x": 90
+    }
+  }
+}

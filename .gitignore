@@ -1,0 +1,29 @@
+# Gradle & build outputs
+.gradle/
+build/
+out/
+release/
+
+# Local runtime & dependencies
+run/
+run-server/
+libs/
+libs-runtime/
+
+# Crash dumps & logs
+hs_err_pid*.log
+replay_pid*.log
+core.*
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db

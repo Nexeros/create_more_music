@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BLB",
+    "CJC",
+    "III"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "L": {
+      "item": "create:redstone_link"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "J": {
+      "item": "minecraft:jukebox"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "create_more_music:linked_jukebox",
+    "count": 1
+  }
+}
