@@ -1,0 +1,46 @@
+name: Build and Release Mod
+
+on:
+  push:
+    tags:
+      - 'v*' # Odpala się przy każdym tagu typu v1.0.0, v1.2.3
+
+permissions:
+  contents: write # Wymagane, żeby akcja mogła utworzyć Release
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+        # Jeśli projekt jest w podfolderze, odkomentuj poniższą linię i dodaj też w kroku build:
+        # working-directory: create_more_music
+
+      - name: Build with Gradle
+        run: ./gradlew build
+        # working-directory: create_more_music
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-javadoc.jar
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

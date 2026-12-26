@@ -18,6 +18,10 @@ java {
 repositories {
     mavenCentral()
     maven {
+        name = 'Create'
+        url = 'https://maven.createmod.net'
+    }
+    maven {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
         content {
@@ -67,17 +71,32 @@ configurations {
 }
 
 dependencies {
-    compileOnly files('../create-1.21.1-6.0.10.jar')
+    // 1. Create z Mavena (wymagane do kompilacji, testów i Release na GitHub Actions)
+    // Upewnij się, że numer buildu (np. -200 lub :slim) pasuje do 6.0.10 na maven.createmod.net
+    def createDep = "com.simibubi.create:create-${minecraft_version}:6.0.10-281:slim"
+    compileOnly createDep
+    localRuntime createDep
+    testImplementation createDep
+
+    // 2. Opcjonalne lokalne jary z libs/ (jeśli jakieś tam masz do kompilacji)
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    testImplementation fileTree(dir: 'libs', include: ['*.jar'])
 
-    localRuntime files('../create-1.21.1-6.0.10.jar')
-    localRuntime files('../create-aeronautics-bundled-1.21.1-1.3.3.jar')
-    localRuntime files('libs-runtime/sable-neoforge-1.21.1-2.0.7.jar')
+    // 3. Lokalne zależności tylko do dev-testów (runClient / runServer)
+    // Nie wywalają buildu na GitHub Actions, gdy plików nie ma w repo!
+    def aeronauticsJar = file('../create-aeronautics-bundled-1.21.1-1.3.3.jar')
+    if (aeronauticsJar.exists()) {
+        localRuntime files(aeronauticsJar)
+    }
 
+    def sableJar = file('libs-runtime/sable-neoforge-1.21.1-2.0.7.jar')
+    if (sableJar.exists()) {
+        localRuntime files(sableJar)
+    }
+
+    // 4. Testy jednostkowe
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testImplementation files('../create-1.21.1-6.0.10.jar')
-    testImplementation fileTree(dir: 'libs', include: ['*.jar'])
 }
 
 tasks.withType(ProcessResources).configureEach {
