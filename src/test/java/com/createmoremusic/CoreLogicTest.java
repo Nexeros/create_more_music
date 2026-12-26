@@ -120,23 +120,55 @@ class CoreLogicTest {
 
     @Test
     void ffmpegConversionProducesValidOgg(@TempDir Path tempDir) throws Exception {
+        Path resolved = ClientAudioUploader.resolveFfmpegExecutable();
+        assertNotNull(resolved, "resolveFfmpegExecutable() should locate ffmpeg");
+        assertTrue(Files.isRegularFile(resolved));
+
         Path wav = tempDir.resolve("sine.wav");
         Path ogg = tempDir.resolve("sine.ogg");
 
         Process gen = new ProcessBuilder(
-                "ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=0.3",
+                resolved.toAbsolutePath().toString(), "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=0.3",
                 wav.toAbsolutePath().toString()
         ).redirectErrorStream(true).start();
         gen.getInputStream().readAllBytes();
         assertEquals(0, gen.waitFor(), "Failed to synthesize test WAV via ffmpeg");
 
-        boolean ok = ClientAudioUploader.convertWithFfmpeg(wav, ogg);
-        assertTrue(ok, "ClientAudioUploader.convertWithFfmpeg failed");
+        ClientAudioUploader.ConversionResult result = ClientAudioUploader.convertWithFfmpegDetailed(wav, ogg);
+        assertTrue(result.success(), "convertWithFfmpegDetailed failed: " + result.message());
         assertTrue(Files.isRegularFile(ogg));
         assertTrue(OggValidator.isOggFile(ogg));
         byte[] bytes = Files.readAllBytes(ogg);
         assertTrue(OggValidator.hasOggMagic(bytes));
         assertTrue(OggValidator.estimateDurationSeconds(bytes) >= 1);
+
+        // Verify files containing both audio and an attached video/album-art stream still convert cleanly (-vn -map 0:a:0)
+        Path cover = tempDir.resolve("cover.png");
+        Path mp3WithArt = tempDir.resolve("with_art.mp3");
+        Path oggFromArt = tempDir.resolve("with_art.ogg");
+
+        Process genImg = new ProcessBuilder(
+                resolved.toAbsolutePath().toString(), "-y", "-f", "lavfi", "-i", "color=c=blue:s=32x32:d=0.1",
+                "-frames:v", "1", cover.toAbsolutePath().toString()
+        ).redirectErrorStream(true).start();
+        genImg.getInputStream().readAllBytes();
+        assertEquals(0, genImg.waitFor(), "Failed to synthesize test cover PNG");
+
+        Process genMp3 = new ProcessBuilder(
+                resolved.toAbsolutePath().toString(), "-y",
+                "-i", wav.toAbsolutePath().toString(),
+                "-i", cover.toAbsolutePath().toString(),
+                "-map", "0:a", "-map", "1:v",
+                "-c:v", "mjpeg", "-disposition:v:0", "attached_pic",
+                mp3WithArt.toAbsolutePath().toString()
+        ).redirectErrorStream(true).start();
+        genMp3.getInputStream().readAllBytes();
+        if (genMp3.waitFor() == 0) {
+            ClientAudioUploader.ConversionResult artResult =
+                    ClientAudioUploader.convertWithFfmpegDetailed(mp3WithArt, oggFromArt);
+            assertTrue(artResult.success(), "Conversion of MP3 with album art failed: " + artResult.message());
+            assertTrue(OggValidator.isOggFile(oggFromArt));
+        }
     }
 
     @Test

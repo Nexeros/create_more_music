@@ -22,6 +22,10 @@ repositories {
         url = 'https://maven.createmod.net'
     }
     maven {
+        name = 'devOS'
+        url = 'https://mvn.devos.one/snapshots'
+    }
+    maven {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
         content {
@@ -71,12 +75,21 @@ configurations {
 }
 
 dependencies {
-    // 1. Create z Mavena (wymagane do kompilacji, testów i Release na GitHub Actions)
-    // Upewnij się, że numer buildu (np. -200 lub :slim) pasuje do 6.0.10 na maven.createmod.net
+    // 1. Create + required core dependencies from Maven (no optional third-party compat mods)
     def createDep = "com.simibubi.create:create-${minecraft_version}:6.0.10-281:slim"
-    compileOnly createDep
-    localRuntime createDep
-    testImplementation createDep
+    def ponderDep = "net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1"
+    def flywheelDep = "dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6"
+    def registrateDep = "com.tterrag.registrate:Registrate:MC1.21-1.3.0+67"
+
+    compileOnly(createDep) { transitive = false }
+    localRuntime(createDep) { transitive = false }
+    testImplementation(createDep) { transitive = false }
+
+    for (dep in [ponderDep, flywheelDep, registrateDep]) {
+        compileOnly(dep) { transitive = false }
+        localRuntime(dep) { transitive = false }
+        testImplementation(dep) { transitive = false }
+    }
 
     // 2. Opcjonalne lokalne jary z libs/ (jeśli jakieś tam masz do kompilacji)
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])

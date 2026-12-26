@@ -37,6 +37,7 @@ public class CreateMoreMusic {
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.SERVER, ModConfigs.SERVER_SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ModConfigs.CLIENT_SPEC);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ModNetworking::register);

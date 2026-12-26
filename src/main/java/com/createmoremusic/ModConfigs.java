@@ -8,10 +8,17 @@ public final class ModConfigs {
     public static final Server SERVER;
     public static final ModConfigSpec SERVER_SPEC;
 
+    public static final Client CLIENT;
+    public static final ModConfigSpec CLIENT_SPEC;
+
     static {
-        Pair<Server, ModConfigSpec> pair = new ModConfigSpec.Builder().configure(Server::new);
-        SERVER = pair.getLeft();
-        SERVER_SPEC = pair.getRight();
+        Pair<Server, ModConfigSpec> serverPair = new ModConfigSpec.Builder().configure(Server::new);
+        SERVER = serverPair.getLeft();
+        SERVER_SPEC = serverPair.getRight();
+
+        Pair<Client, ModConfigSpec> clientPair = new ModConfigSpec.Builder().configure(Client::new);
+        CLIENT = clientPair.getLeft();
+        CLIENT_SPEC = clientPair.getRight();
     }
 
     private ModConfigs() {
@@ -34,6 +41,19 @@ public final class ModConfigs {
 
         public int maxTrackSizeBytes() {
             return maxTrackSizeMb.get() * 1024 * 1024;
+        }
+    }
+
+    public static final class Client {
+        public final ModConfigSpec.ConfigValue<String> ffmpegPath;
+
+        Client(ModConfigSpec.Builder builder) {
+            builder.push("audio");
+            ffmpegPath = builder
+                    .comment("Optional explicit path to ffmpeg executable (e.g. C:\\ffmpeg\\bin\\ffmpeg.exe).",
+                            "Leave empty to auto-detect on PATH, WinGet/Scoop/Chocolatey, common install folders, Windows Registry PATH, or <game_dir>/ffmpeg.exe.")
+                    .define("ffmpegPath", "");
+            builder.pop();
         }
     }
 }

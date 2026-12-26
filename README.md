@@ -53,9 +53,9 @@ A **Create 6.x** addon for **Minecraft 1.21.1 (NeoForge)** that adds wireless **
 | NeoForge | `21.1.219+` (`21.1.247+` if using Create: Aeronautics) |
 | [Create](https://modrinth.com/mod/create) | `6.0.10+` (**Required**) |
 | Create: Aeronautics + [Sable](https://modrinth.com/mod/sable) | `1.3.3+` / `2.0.x` (*Optional*) |
-| `ffmpeg` (on client `PATH`) | Any recent version (*Optional*, required only for `.mp3`/`.wav`/`.flac` conversion; `.ogg` works natively) |
+| `ffmpeg` (on client) | Optional — needed only for `.mp3`/`.wav`/`.flac` conversion (`.ogg` works natively). Auto-detected on `PATH`, **WinGet/Scoop/Chocolatey**, common folders (`C:\ffmpeg\bin`), **Windows Registry `PATH`**, `<game_dir>/ffmpeg.exe`, or explicit `ffmpegPath` in `config/create_more_music-client.toml`. |
 
-1. Drop `create_more_music-neoforge-1.21.1-1.0.0.jar` into your `mods/` folder on **both client and server**.
+1. Drop `create_more_music-neoforge-1.21.1-1.0.2.jar` into your `mods/` folder on **both client and server**.
 2. Make sure Create `6.0.10+` is installed alongside it.
 
 ---
@@ -78,13 +78,13 @@ Uploaded server tracks are stored under `<world_dir>/create_more_music_tracks/<t
 
 ## Building from Source
 
-Requires **Java 21**. Place `create-1.21.1-6.0.10.jar` in the parent directory (and extract its nested `Registrate`, `flywheel`, and `ponder` JARs into `libs/`), then run:
+Requires **Java 21**. Dependencies (Create, Ponder, Flywheel, and Registrate) resolve automatically via Gradle/Maven; just run:
 
 ```bash
 ./gradlew clean build
 ```
 
-The built mod JAR will be output to `build/libs/create_more_music-neoforge-1.21.1-1.0.0.jar`.
+The built mod JAR will be output to `build/libs/create_more_music-neoforge-1.21.1-1.0.2.jar`.
 
 ---
 
